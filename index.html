@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="Packloom is a private, visual packing planner. Arrange your belongings, test their fit, and make a packing plan.">
+  <title>Packloom — Visual packing planner</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="packing.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Packloom home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 12 20 5l15 7v16l-15 8L5 28Z"/><path d="m5 12 15 8 15-8M20 20v16M12 8.5l15 8v8"/></svg></span><span>Packloom<span class="brand-dot">.</span></span></a>
+    <div class="top-actions"><span class="saved"><span class="status-dot"></span><span id="save-status">Saved locally</span></span><button class="quiet" id="guide-btn"><span data-icon="help"></span> Guide</button></div>
+  </header>
+  <main>
+    <section class="intro"><div><div class="eyebrow"><span class="eyeline"></span> THE PACKING WORKBENCH</div><h1>Make every box count<span class="period">.</span></h1><p>Arrange your belongings, check the fit, and pack with a plan.</p></div><div class="intro-art" aria-hidden="true"><svg viewBox="0 0 140 95"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m31 42 38-18 39 18-39 19Z" fill="#e8c589"/><path d="m31 42 38 19v28L31 69Z" fill="#d8a769"/><path d="m69 61 39-19v28L69 89Z" fill="#bd854d"/><path d="m48 34 39 19v12l-9 5V58L39 38" fill="#f4d9a2"/><path d="m31 42-17-8 37-18 18 8m39 18 17-8-39-18-17 8" fill="#f0d39e"/><path d="m19 17 3-6m-11 15-6-2m107-9 4-6m9 15 7-2" stroke="#b4683c"/></g></svg></div></section>
+    <div class="workspace">
+      <section class="bench panel" aria-labelledby="bench-heading">
+        <div class="panel-head"><div><div class="eyebrow small">01 / WORKSPACE</div><h2 id="bench-heading">Box workbench</h2></div><button class="outline" id="box-settings"><span data-icon="sliders"></span> Box size</button></div>
+        <div class="box-bar"><div class="box-switch"><span data-icon="box"></span><select id="box-select" aria-label="Select box"></select></div><button class="text-btn" id="new-box"><span data-icon="plus"></span> New box</button></div>
+        <div class="stage" id="stage"><div class="stage-top"><span>TOP VIEW</span><span id="dimension-label">60 × 40 cm</span></div><div id="canvas-wrap"><svg id="packing-canvas" role="group" aria-label="Box packing layout"></svg></div><div class="stage-bottom"><span data-icon="move"></span> Drag items to reposition <span class="stage-divider">·</span> Select to edit</div></div>
+        <div class="metrics"><div><span class="metric-label">Floor coverage</span><strong id="coverage">0%</strong></div><div><span class="metric-label">Items placed</span><strong id="placed-count">0</strong></div><div><span class="metric-label">Free area</span><strong id="free-area">0 cm²</strong></div></div>
+        <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+        <div id="selection-tools" class="selection-tools" hidden></div>
+        <div class="bench-actions"><button class="primary" id="auto-pack"><span data-icon="spark"></span> Auto arrange</button><button class="outline" id="undo"><span data-icon="undo"></span> Undo</button><button class="quiet" id="clear-box"><span data-icon="clear"></span> Empty box</button></div>
+      </section>
+      <aside class="inventory panel" aria-labelledby="inventory-heading">
+        <div class="panel-head"><div><div class="eyebrow small">02 / BELONGINGS</div><h2 id="inventory-heading">Item tray</h2></div><span class="count-pill" id="tray-count">0</span></div>
+        <p class="subtle">Add an item to the box or create your own.</p>
+        <button class="add-item" id="add-item"><span data-icon="plus"></span> Add custom item</button>
+        <div id="tray" class="tray"></div>
+        <div class="tip"><span class="tip-icon" data-icon="bulb"></span><div><strong>Packing tip</strong><p>Place larger items first. Smaller pieces can fill the gaps.</p></div></div>
+      </aside>
+    </div>
+    <section class="project-bar"><div><div class="eyebrow small">03 / YOUR PLAN</div><h2>Keep or share your plan</h2><p class="subtle">Plans stay in this browser. Export a backup to move one elsewhere.</p></div><div class="project-actions"><button class="outline" id="import-btn"><span data-icon="upload"></span> Import</button><button class="outline" id="export-btn"><span data-icon="download"></span> Export</button><button class="quiet" id="print-btn"><span data-icon="print"></span> Print</button><input type="file" id="import-file" accept=".json,application/json" hidden></div></section>
+    <footer><span>Packloom / A little order for moving day.</span><span>Private by design · No account needed</span></footer>
+  </main>
+  <dialog id="modal"><form id="modal-form"><div id="modal-content"></div><div class="modal-actions" id="modal-actions"></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
